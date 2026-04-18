@@ -17,7 +17,7 @@
                 </nav>
             </div>
 
-            <ProductList Items="MappedItems" ShowActions="ShowActions" />
+            <ProductList Items="DtoItems" ShowActions="ShowActions" />
         </div>
     </div>
 </div>
@@ -35,12 +35,13 @@
     [Parameter] public IEnumerable<SanPham> Items { get; set; } = MockStoreData.GetMockSanPhams();
     [Parameter] public bool ShowActions { get; set; } = true;
 
-    private IEnumerable<blazor_frontend.Shared.ProductList.ProductDto> MappedItems => Items.Select(p => new blazor_frontend.Shared.ProductList.ProductDto(
-        p.MaSP.GetHashCode(),
-        string.IsNullOrEmpty(p.AnhDaiDien) ? "product.png" : p.AnhDaiDien,
-        p.TenSP ?? string.Empty,
-        (p.ChiTietSanPhams?.FirstOrDefault()?.Gia ?? 0).ToString("N0") + "₫",
-        p.TrangThai ? "CÒN HÀNG" : "HẾT HÀNG",
-        p.ChiTietSanPhams?.Select(c => c.Mau == "Đỏ" ? "#f00" : c.Mau == "Đen" ? "#000" : c.Mau == "Xanh" ? "#00f" : "#ccc").Distinct().ToArray() ?? Array.Empty<string>()
-    ));
+    private IEnumerable<blazor_frontend.Shared.ProductList.ProductDto> DtoItems =>
+        Items?.Select(p => new blazor_frontend.Shared.ProductList.ProductDto(
+            p.MaSP.GetHashCode(),
+            p.AnhDaiDien,
+            p.TenSP,
+            (p.ChiTietSanPhams?.FirstOrDefault()?.Gia ?? 0).ToString("N0") + "đ",
+            p.TrangThai ? "HÀNG MỚI" : string.Empty,
+            p.ChiTietSanPhams?.Select(c => c.Mau).Distinct().ToArray() ?? Array.Empty<string>()
+        )) ?? Enumerable.Empty<blazor_frontend.Shared.ProductList.ProductDto>();
 }
